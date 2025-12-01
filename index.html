@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>人工智能的发展——知识产权视野</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+    header {
+      background: #1a5fb4;
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+    }
+    nav ul {
+      list-style: none;
+      background: #0d3b66;
+      display: flex;
+      justify-content: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 1rem 1.5rem;
+      display: block;
+    }
+    nav a:hover { background: #1a5fb4; }
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+    section {
+      background: white;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #1a5fb4;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 0.5rem;
+    }
+    .paper-list a {
+      display: block;
+      margin: 0.6rem 0;
+      color: #1a5fb4;
+      text-decoration: none;
+    }
+    .paper-list a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #eee;
+      color: #555;
+      margin-top: 2rem;
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      background-color: #0d3b66;
+      min-width: 160px;
+      box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+    nav li {
+      position: relative;
+      display: inline-block;
+    }
+    nav li:hover .dropdown {
+      display: block;
+    }
+    .dropdown li {
+      display: block;
+    }
+    .dropdown li a {
+      padding: 12px 16px;
+    }
+    .risk-checklist {
+      margin-top: 1.5rem;
+    }
+    .risk-item {
+      margin-bottom: 2rem;
+      padding: 1rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+    }
+    .risk-item h3 {
+      color: #1a5fb4;
+      margin-bottom: 1rem;
+    }
+    .risk-question {
+      margin-bottom: 1rem;
+    }
+    .radio-group {
+      margin: 0.5rem 0;
+    }
+    .radio-group label {
+      margin-right: 1rem;
+      cursor: pointer;
+    }
+    .risk-details {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px dashed #e0e0e0;
+    }
+    .risk-details h4 {
+      color: #1a5fb4;
+      margin: 0.8rem 0 0.5rem;
+      font-size: 1rem;
+    }
+    .risk-details ul {
+      padding-left: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .risk-details li {
+      margin-bottom: 0.3rem;
+    }
+    .risk-summary {
+      margin-top: 2rem;
+      text-align: center;
+    }
+    #calculateRisk {
+      background: #1a5fb4;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    #calculateRisk:hover {
+      background: #0d3b66;
+    }
+    #riskResult {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      text-align: left;
+    }
+    .hidden {
+      display: none;
+    }
+    #riskLevel {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin: 1rem 0;
+    }
+    .high-risk {
+      color: #d32f2f;
+    }
+    .medium-risk {
+      color: #f57c00;
+    }
+    .low-risk {
+      color: #388e3c;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>人工智能的发展——知识产权视野</h1>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#overview">概述</a></li>
+    <li>
+      <a href="#">最新研究成果 ▼</a>
+      <ul class="dropdown">
+        <li><a href="#research-chinese">中文论文</a></li>
+        <li><a href="#research-english">英文论文</a></li>
+      </ul>
+    </li>
+    <li><a href="#laws">法律法规</a></li>
+    <li><a href="#cases">典型案例</a></li>
+    <li><a href="#risk">风险规避</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <!-- 概述 -->
+  <section id="overview">
+    <h2>概述</h2>
+    <p>人工智能技术的快速发展正在深刻改变知识产权的创造、保护和运用模式。随着生成式人工智能（AIGC）技术的普及，AI生成内容的著作权归属、AI训练数据的知识产权合规、AI技术的专利保护等问题日益凸显，给传统知识产权制度带来新的挑战。</p>
+    <p>从司法实践来看，2021年至2024年，全国法院共审理涉人工智能纠纷案件1659件，绝大部分与知识产权相关。</p>
+  </section>
+
+  <!-- 最新研究成果（完整列表） -->
+  <section id="research-chinese">
+    <h2>中文论文</h2>
+    <div class="paper-list">
+      <a href="https://journalsk.bupt.edu.cn/CN/10.19722/j.cnki.1008-7729.2024.0116" target="_blank">
+        人工智能生成内容的可版权性判断：以自然人的贡献为考察中心<br>
+        <small>作者：王静（浙江大学光华法学院） | 发布日期：2025年第27卷第2期（2025年4月30日在线发布）</small>
+      </a>
+      <a href="https://kns.cnki.net/kcms2/article/abstract?v=Jz-lw5xPjDaYbWD9EcVkoMuZMD7EdRs2V3A1y9fNsyRreEpHyd3P85Ud-ZFxgYapFH2z2KGFZIeWLUI3n2LnD03AfWD440z_AfDpweHHo2_Yly6idi1MdJQ7hvjo98sBquo6u3ZY3xfiMqV0UDt2Qgsuu2aLebuH8Z47wzEXfc4uS6TWbb-t1g%3D%3D" target="_blank">
+        用户参与度视角下人工智能生成内容的著作权权属研究<br>
+        <small>作者：陈馨月 | 发布日期：中国数字出版，2025-11-15</small>
+      </a>
+      <a href="https://kns.cnki.net/kcms2/article/abstract?v=Jz-lw5xPjDZdiEKGdUQ8gwTexRR1P4bIp86ji28TfR4mb7qBQoU0_jFjxNHGNfdn1rEAC6C581VPRD489m-z1PEAsROKPkcEPifzM_dEcnq7UtF2BnyUIva7pz6qZqgykqoWjhYex4jASvId3oF250IwSuzDdUD5wgoqCVaTS6gli3KNnO8CmQ%3D%3D" target="_blank">
+        人工智能算法的专利保护研究：挑战、路径与完善<br>
+        <small>作者：李海洋 | 发布日期：高科技与产业化，2025-08-31</small>
+      </a>
+      <a href="https://kns.cnki.net/kcms2/article/abstract?v=Jz-lw5xPjDb3sWhei0IqLr7EcOfLMGG2OfVfvWtCVCrf3f7FBdwLRq37cr7-nOHZXH3dfntKAtNWNSzx2R-Zj6k7IHRZhGfbyJbABOeuLFQ0kBqJ0a1fgqVNIcOkezdYhjAiFn8MLbe2tZUOtoDsJt9ZkZI5XTnKzVbZj3yZBpxkOU1s7mxoKA%3D%3D" target="_blank">
+        大模型知识蒸馏版权侵权之否定<br>
+        <small>作者：李宗辉; 文捷 | 发布日期：南京邮电大学学报(社会科学版)，2025-11-12</small>
+      </a>
+    </div>
+  </section>
+
+  <section id="research-english">
+    <h2>英文论文</h2>
+    <div class="paper-list">
+      <a href="https://arxiv.org/pdf/2505.12655.pdf" target="_blank">
+        Web Intellectual Property at Risk: Preventing Unauthorized Real-Time Retrieval by Large Language Models<br>
+        <small>作者：Yisheng Zhong, Yizhu Wen, Junfeng Guo, et al. | 发布日期：2025年6月</small>
+      </a>
+      <a href="https://arxiv.org/pdf/2505.03338.pdf" target="_blank">
+        Safer Prompts: Reducing IP Risk in Visual Generative AI<br>
+        <small>作者：Lena Reißinger, Yuanyuan Li, Anna-Carolina Haensch, Neeraj Sarna | 发布日期：2025年5月</small>
+      </a>
+      <a href="https://arxiv.org/pdf/2507.04769.pdf" target="_blank">
+        From Imitation to Innovation: The Emergence of AI's Unique Artistic Styles and the Challenge of Copyright Protection<br>
+        <small>作者：Zexi Jia, Chuanwei Huang, Yeshuang Zhu, et al. | 发布日期：2025年7月</small>
+      </a>
+      <a href="https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/02/intellectual-property-issues-in-artificial-intelligence-trained-on-scraped-data_a07f010b/d5241a23-en.pdf" target="_blank">
+        Intellectual Property Issues in Artificial Intelligence Trained on Scraped Data<br>
+        <small>作者：Lee Tiedrich, Karine Perset, Sara Fialho Esposito | 发布日期：2025年2月</small>
+      </a>
+    </div>
+  </section>
+
+  <!-- 法律法规 -->
+  <section id="laws">
+    <h2>法律法规</h2>
+    <div class="paper-list">
+      <a href="https://www.gov.cn/guoqing/2021-10/29/content_5647633.htm" target="_blank">《中华人民共和国著作权法》（2021修订）</a>
+      <a href="https://www.cnipa.gov.cn/art/2020/11/23/art_97_155167.html" target="_blank">《中华人民共和国专利法》（2020修订）</a>
+      <a href="https://www.spp.gov.cn/spp/fl/202506/t20250627_699862.shtml" target="_blank">《中华人民共和国反不正当竞争法》（2022修订）</a>
+      <a href="https://www.gov.cn/zhengce/zhengceku/202307/content_6891752.htm" target="_blank">《生成式人工智能服务管理暂行办法》</a>
+      <a href="https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm" target="_blank">《人工智能生成合成内容标识办法》</a>
+      <a href="https://www.cnipa.gov.cn/art/2019/7/30/art_95_28179.html" target="_blank">《中华人民共和国商标法》（2019修订）</a>
+      <a href="https://www.cac.gov.cn/2021-06/11/c_1624994566919140.htm" target="_blank">《中华人民共和国数据安全法》</a>
+      <a href="https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm" target="_blank">《中华人民共和国个人信息保护法》</a>
+    </div>
+  </section>
+
+  <!-- 典型案例 -->
+  <section id="cases">
+    <h2>典型案例（来源：权威媒体报道）</h2>
+    <div class="paper-list">
+      <a href="https://www.ciplawyer.cn/articles/155989.html" target="_blank">
+        （2024）浙0192民初1587号 — AI生成图片著作权侵权案
+      </a>
+      <a href="https://www.chinaip.net.cn/news-show.asp?26283.html" target="_blank">
+        （2023）京0491民初12142号 — 全国首例AI声音人格权侵权案
+      </a>
+      <a href="https://www.glo.com.cn/Content/2025/04-30/0952374191.html" target="_blank">
+        （2024）京0491民初xxxx号 — AI模型参数不正当竞争案
+      </a>
+      <a href="https://www.shhuangpu.gov.cn/xw/001009/20251107/7543c0c3-6a39-4fb7-9645-b6b980d27b75.html" target="_blank">
+        （2025）沪0101民初xxxx号 — AI提示词著作权权属案
+      </a>
+    </div>
+    <p style="margin-top: 1rem; font-size: 0.9em; color: #666;">
+      注：以下案例链接来自权威媒体报道，可直接点击查看详细内容。
+    </p>
+  </section>
+
+  <!-- 风险规避 -->
+  <section id="risk">
+    <h2>风险规避自查清单</h2>
+    <div class="risk-checklist">
+      <div class="risk-item">
+        <h3>AI生成内容权属风险</h3>
+        <div class="risk-question">
+          <p>是否在服务协议中明确约定AI生成内容的权属？</p>
+          <div class="radio-group">
+            <label><input type="radio" name="ownership" value="yes"> 是</label>
+            <label><input type="radio" name="ownership" value="no"> 否</label>
+          </div>
+        </div>
+        <div class="risk-details">
+          <h4>风险评估要点：</h4>
+          <ul>
+            <li>用户与AI系统之间的创作贡献比例</li>
+            <li>提示词的独创性与具体性</li>
+            <li>生成过程中的修改与调整程度</li>
+          </ul>
+          <h4>规避建议：</h4>
+          <ul>
+            <li>在用户协议中明确约定AI生成内容的著作权归属</li>
+            <li>对AI生成内容添加显式或隐式标识</li>
+            <li>建立内容权属争议解决机制</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="risk-item">
+        <h3>训练数据合规风险</h3>
+        <div class="risk-question">
+          <p>是否确保AI训练数据来源合法合规？</p>
+          <div class="radio-group">
+            <label><input type="radio" name="data" value="yes"> 是</label>
+            <label><input type="radio" name="data" value="no"> 否</label>
+          </div>
+        </div>
+        <div class="risk-details">
+          <h4>风险评估要点：</h4>
+          <ul>
+            <li>数据来源的授权情况</li>
+            <li>数据使用是否符合著作权法合理使用原则</li>
+            <li>是否涉及个人信息或敏感数据</li>
+          </ul>
+          <h4>规避建议：</h4>
+          <ul>
+            <li>建立数据来源审核机制</li>
+            <li>优先使用已授权或公开可用的数据集</li>
+            <li>对数据进行脱敏处理，避免侵犯个人信息</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="risk-item">
+        <h3>专利申请风险</h3>
+        <div class="risk-question">
+          <p>AI相关发明是否聚焦具体技术方案而非抽象概念？</p>
+          <div class="radio-group">
+            <label><input type="radio" name="patent" value="yes"> 是</label>
+            <label><input type="radio" name="patent" value="no"> 否</label>
+          </div>
+        </div>
+        <div class="risk-details">
+          <h4>风险评估要点：</h4>
+          <ul>
+            <li>发明是否属于技术方案而非抽象算法</li>
+            <li>是否解决了具体技术问题</li>
+            <li>是否产生了技术效果</li>
+          </ul>
+          <h4>规避建议：</h4>
+          <ul>
+            <li>聚焦技术方案，避免抽象算法或商业规则</li>
+            <li>详细说明技术问题和技术效果</li>
+            <li>结合具体应用场景描述发明内容</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="risk-item">
+        <h3>人格权益风险</h3>
+        <div class="risk-question">
+          <p>使用他人声音、肖像等是否已获得明确授权？</p>
+          <div class="radio-group">
+            <label><input type="radio" name="persona" value="yes"> 是</label>
+            <label><input type="radio" name="persona" value="no"> 否</label>
+          </div>
+        </div>
+        <div class="risk-details">
+          <h4>风险评估要点：</h4>
+          <ul>
+            <li>是否使用了他人声音、肖像等个人特征</li>
+            <li>使用范围是否超出授权范围</li>
+            <li>是否可能造成公众混淆或误导</li>
+          </ul>
+          <h4>规避建议：</h4>
+          <ul>
+            <li>使用他人声音、肖像前须获明确授权</li>
+            <li>严格控制使用范围和期限</li>
+            <li>对AI生成内容添加明显标识，避免混淆</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="risk-item">
+        <h3>平台责任风险</h3>
+        <div class="risk-question">
+          <p>是否建立了完善的AIGC内容管理机制？</p>
+          <div class="radio-group">
+            <label><input type="radio" name="platform" value="yes"> 是</label>
+            <label><input type="radio" name="platform" value="no"> 否</label>
+          </div>
+        </div>
+        <div class="risk-details">
+          <h4>风险评估要点：</h4>
+          <ul>
+            <li>是否建立了内容审核机制</li>
+            <li>是否对AI生成内容进行标识</li>
+            <li>是否有完善的投诉处理流程</li>
+          </ul>
+          <h4>规避建议：</h4>
+          <ul>
+            <li>建立AIGC审核、标识、投诉处理机制</li>
+            <li>定期进行合规风险评估</li>
+            <li>及时响应并处理侵权投诉</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="risk-summary">
+      <button id="calculateRisk">计算风险等级</button>
+      <div id="riskResult" class="hidden">
+        <h3>风险评估结果</h3>
+        <div id="riskLevel"></div>
+        <div id="riskSuggestions"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>成员名单：陈玉淇 颜嘉微 汪耀希</p>
+  <p>当前日期：<span id="currentDate"></span></p>
+  <p>作者: AutoGLM (网页内容由AI生成) Copyright © 2025 AutoGLM. 保留所有权利.</p>
+</footer>
+
+<script>
+  // 实时日期
+  document.getElementById('currentDate').textContent = new Date().toLocaleDateString('zh-CN');
+  
+  // 风险评估计算
+  document.getElementById('calculateRisk').addEventListener('click', function() {
+    const riskTypes = ['ownership', 'data', 'patent', 'persona', 'platform'];
+    let yesCount = 0;
+    
+    riskTypes.forEach(type => {
+      const yesRadio = document.querySelector(`input[name="${type}"][value="yes"]`);
+      if (yesRadio && yesRadio.checked) {
+        yesCount++;
+      }
+    });
+    
+    const riskResult = document.getElementById('riskResult');
+    const riskLevel = document.getElementById('riskLevel');
+    const riskSuggestions = document.getElementById('riskSuggestions');
+    
+    riskResult.classList.remove('hidden');
+    
+    if (yesCount === 5) {
+      riskLevel.textContent = '风险等级：低';
+      riskLevel.className = 'low-risk';
+      riskSuggestions.innerHTML = '<p>恭喜！您的AI项目在知识产权方面风险较低。建议继续保持良好的合规实践，定期进行风险评估。</p>';
+    } else if (yesCount >= 3) {
+      riskLevel.textContent = '风险等级：中';
+      riskLevel.className = 'medium-risk';
+      riskSuggestions.innerHTML = '<p>您的AI项目存在一定的知识产权风险。建议重点关注未满足的风险点，采取相应措施降低风险。</p>';
+    } else {
+      riskLevel.textContent = '风险等级：高';
+      riskLevel.className = 'high-risk';
+      riskSuggestions.innerHTML = '<p>您的AI项目存在较高的知识产权风险。建议立即采取行动，完善相关措施，避免潜在的法律纠纷。</p>';
+    }
+  });
+</script>
+
+</body>
+</html>
